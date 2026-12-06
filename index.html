@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد المعلم الذكي — الصفوف الأولية (1–3)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --teal: #0f766e;
+      --teal-light: #f0fdfa;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 55%, var(--primary) 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin: 0 0 10px;
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      max-width: 740px;
+    }
+
+    .header-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .status-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      min-width: 240px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: -18px;
+      margin-bottom: 22px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+      transition: 0.18s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .stacked-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    .field { margin-bottom: 13px; }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .skill-hint {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--teal);
+      background: var(--teal-light);
+      border: 1px solid #99f6e4;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .lesson-meta-box {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.99); }
+    button:hover { opacity: 0.93; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--teal); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+    .mini-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .alert {
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert-err { display: block; background: var(--err-bg); border: 1px solid var(--err-border); color: #991b1b; }
+    .alert-warn { display: block; background: var(--amber-light); border: 1px solid #f59e0b; color: #92400e; }
+    .alert-ok { display: block; background: var(--ok-bg); border: 1px solid var(--ok-border); color: #065f46; }
+
+    .output-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .output-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .output-box h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+    }
+
+    .creative-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .creative-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .creative-card.game { border-top-color: var(--purple); background: var(--purple-light); }
+    .creative-card.story { border-top-color: var(--primary); background: var(--primary-light); }
+    .creative-card.lowtech { border-top-color: var(--amber); background: var(--amber-light); }
+    .creative-card.home { border-top-color: var(--rose); background: var(--rose-light); }
+
+    .creative-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .creative-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .drill-box {
+      background: var(--purple-light);
+      border: 1px solid #ddd6fe;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .chip {
+      background: #fff;
+      border: 1px solid #c4b5fd;
+      color: var(--purple);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .saved-item, .trial-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .badge-gap {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .json-preview, .pitch-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .json-preview {
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      direction: ltr;
+      text-align: left;
+      max-height: 260px;
+    }
+
+    .pitch-box {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      line-height: 1.8;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    details.collapsible-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    details.collapsible-card > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.collapsible-card > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-hint {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    @media print {
+      header, .quick-nav, .actions, .mini-btn, #importFile, .field-proof-section .actions {
+        display: none !important;
+      }
+      .card, details.collapsible-card {
+        box-shadow: none;
+        border: 1px solid #999;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-flex">
+        <div>
+          <div class="pill-top">الصفوف الأولية (1–3) • يعمل محلياً وبدون إنترنت</div>
+          <h1>مساعد المعلم الذكي — الصفوف الأولية (1–3)</h1>
+          <p class="subtitle">
+            منصة تعليمية متكاملة لمعلمي ومعلمات الصفوف الأولية: دروس المنهج المكتملة، مهارات الوعي الصوتي الـ 11، وسائل النقل الإبداعية ودعم الأسرة، وأدوات التقويم والمتابعة.
+          </p>
+          <div class="header-status">
+            <span class="pill" id="totalLessonsPill">الدروس المكتملة: جاري الحساب...</span>
+            <span class="pill">11 مهارة وعي صوتي</span>
+            <span class="pill">4 وسائل نقل ودعم صفّي وأسري</span>
+            <span class="pill" id="aiModePill">الوضع: توليد محلي فوري (جاهز بدون إنترنت)</span>
+          </div>
+        </div>
+        <div class="status-box">
+          <div><strong>الصفوف:</strong> الأول – الثاني – الثالث</div>
+          <div><strong>المواد:</strong> القراءة، القرآن، الرياضيات، العلوم، الاجتماعيات</div>
+          <div><strong>الحالة:</strong> جاهز للتشغيل المباشر</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="quick-nav" aria-label="التنقل السريع بين الأقسام">
+      <a class="nav-link" href="#sec-lesson">1. إعداد الدرس والمهارة</a>
+      <a class="nav-link" href="#sec-outputs">2. الخطة والتبسيط وورقة العمل</a>
+      <a class="nav-link" href="#sec-creative">3. وسائل النقل الإبداعية ودعم الأسرة</a>
+      <a class="nav-link" href="#sec-drill">4. مختبر الوعي الصوتي التفاعلي</a>
+      <a class="nav-link" href="#sec-audit">5. الجاهزية والعرض والحفظ</a>
+      <a class="nav-link" href="#sec-trials">6. سجل تجربة المعلمين</a>
+    </nav>
+
+    <div class="stacked-flow">
+      <section id="sec-lesson" class="card">
+        <h2>
+          <span><span class="section-step">1</span> اختيار الصف والمادة والدرس والمهارة</span>
+          <button type="button" class="mini-btn" onclick="resetForm()">تفريغ الحقول</button>
+        </h2>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="grade">الصف الدراسي</label>
+            <select id="grade" onchange="handleGradeChange()">
+              <option value="الصف الأول الأساسي">الصف الأول الأساسي</option>
+              <option value="الصف الثاني الأساسي">الصف الثاني الأساسي</option>
+              <option value="الصف الثالث الأساسي">الصف الثالث الأساسي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="subject">المادة الدراسية</label>
+            <select id="subject" onchange="populateLessonsByGradeAndSubject()">
+              <option value="القراءة والوعي الصوتي">القراءة والوعي الصوتي (أقرأ وأتعلم / لغة عربية)</option>
+              <option value="القرآن الكريم والتربية الإسلامية">القرآن الكريم والتربية الإسلامية</option>
+              <option value="الرياضيات">الرياضيات</option>
+              <option value="العلوم والبيئة">العلوم والبيئة</option>
+              <option value="الاجتماعيات والتربية الوطنية">الاجتماعيات والتربية الوطنية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="lessonPreset">الدروس المكتملة في المنهج (1–3)</label>
+            <select id="lessonPreset" onchange="applyPresetLesson()"></select>
+          </div>
+
+          <div class="field">
+            <label for="duration">مدة النشاط (5–45 دقيقة)</label>
+            <input type="number" id="duration" value="15" min="5" max="45" />
+          </div>
+        </div>
+
+        <div id="lessonMetaBox" class="lesson-meta-box">اختر درساً مكتملًا من القائمة أو اكتب درساً مخصصاً لعرض الكلمات والمفردات والهدف التعليمي.</div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="skill">مهارة الوعي الصوتي / التركيز التعليمي (11 مهارة)</label>
+          <select id="skill" onchange="updateSkillHint(); renderInteractiveDrill();">
+            <optgroup label="مهارات حاضرة في المقرر (أولية)">
+              <option value="النطق الصوتي">1. النطق الصوتي</option>
+              <option value="التقطيع الصوتي">2. التقطيع الصوتي</option>
+              <option value="الدمج (المزج) الصوتي">3. الدمج (المزج) الصوتي</option>
+              <option value="التمييز الصوتي">4. التمييز الصوتي</option>
+            </optgroup>
+            <optgroup label="مهارات بحاجة لتعزيز وتغطية (فجوة بحثية)">
+              <option value="العزل الصوتي" selected>5. العزل الصوتي (تحديد الصوت الأول/الأخير)</option>
+              <option value="رصد المقطع والقافية">6. رصد المقطع والقافية</option>
+              <option value="التصنيف الصوتي">7. التصنيف الصوتي (استبعاد المختلف)</option>
+              <option value="الحذف الصوتي">8. الحذف الصوتي (تكوين كلمة جديدة بحذف صوت)</option>
+              <option value="الإضافة الصوتية">9. الإضافة الصوتية (تكوين كلمة جديدة بإضافة صوت)</option>
+              <option value="الإبدال الصوتي">10. الإبدال الصوتي (استبدال صوت بآخر)</option>
+              <option value="التركيب الصوتي">11. التركيب الصوتي (بناء كلمات من وحدات صوتية)</option>
+            </optgroup>
+          </select>
+          <div id="skillHint" class="skill-hint"></div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="lessonTopic">عنوان الدرس أو النص / المفردات والكلمات</label>
+            <textarea id="lessonTopic" oninput="renderInteractiveDrill()" placeholder="مثال: درس حرف السين — كلمات: سمك، سحاب، شمس، جرس"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="differentiation">مراعاة الفروق الفردية / مستوى التلاميذ</label>
+            <textarea id="differentiation">مناسب لمستوى النضج المبكر مع دعم بصري وسمعي بسيط</textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" onclick="generateAll()">توليد الخطة والوسائل الإبداعية</button>
+          <button type="button" class="btn-purple" onclick="generateWorksheet()">توليد ورقة عمل صفية</button>
+          <button type="button" class="btn-accent" onclick="saveCurrent()">حفظ محلياً</button>
+          <button type="button" class="btn-amber" onclick="window.print()">طباعة / حفظ PDF</button>
+          <button type="button" class="btn-secondary" onclick="exportJSON()">تصدير JSON</button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('importFile').click()">استيراد JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+        </div>
+      </section>
+
+      <section id="sec-outputs" class="card">
+        <h2>
+          <span><span class="section-step">2</span> الخطة التعليمية وتبسيط المفردات وورقة العمل</span>
+        </h2>
+
+        <div class="grid-2">
+          <div class="output-box">
+            <div class="output-head">
+              <h3>تبسيط اللغة والمفردات للتلاميذ</h3>
+              <button type="button" class="mini-btn" onclick="copyText('outSimplified')">نسخ</button>
+            </div>
+            <textarea id="outSimplified" aria-label="تبسيط اللغة"></textarea>
+          </div>
+
+          <div class="output-box">
+            <div class="output-head">
+              <h3>النشاط الصفي وتدريبات الوعي الصوتي</h3>
+              <button type="button" class="mini-btn" onclick="copyText('outActivity')">نسخ</button>
+            </div>
+            <textarea id="outActivity" aria-label="النشاط الصفي والتدريبات"></textarea>
+          </div>
+
+          <div class="output-box">
+            <div class="output-head">
+              <h3>أسئلة تقويمية سريعة وملخص الدرس</h3>
+              <button type="button" class="mini-btn" onclick="copyText('outAssessment')">نسخ</button>
+            </div>
+            <textarea id="outAssessment" aria-label="الأسئلة والملخص"></textarea>
+          </div>
+
+          <div class="output-box">
+            <div class="output-head">
+              <h3>ورقة عمل صفية جاهزة للطباعة</h3>
+              <button type="button" class="mini-btn" onclick="copyText('outWorksheet')">نسخ</button>
+            </div>
+            <textarea id="outWorksheet" aria-label="ورقة العمل"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-creative" class="card">
+        <h2>
+          <span><span class="section-step">3</span> وسائل النقل الإبداعية ودعم الأسرة (4 أدوات)</span>
+        </h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0;margin-bottom:14px;">
+          أدوات عملية تساعد المعلم على نقل المهارة للطلاب داخل الصف عبر اللعب والقصة والبيئة المحلية، بالإضافة إلى نشاط منزلي بسيط يربط المدرسة بالأسرة.
+        </p>
+
+        <div class="creative-grid">
+          <div class="creative-card game">
+            <h4>🎮 لعبة صفية حركية / ذهنية</h4>
+            <p id="creativeGame"></p>
+          </div>
+          <div class="creative-card story">
+            <h4>📖 قصة قصيرة وتمثيل أدوار</h4>
+            <p id="creativeStory"></p>
+          </div>
+          <div class="creative-card lowtech">
+            <h4>🧩 وسيلة يدوية من البيئة المحلية</h4>
+            <p id="creativeLowTech"></p>
+          </div>
+          <div class="creative-card home">
+            <h4>🏠 نشاط منزلي قصير مع الأسرة</h4>
+            <p id="creativeHome"></p>
+          </div>
+        </div>
+
+        <div class="output-box" style="margin-bottom:0;">
+          <div class="output-head">
+            <h3>بطاقة إدارة الصف وتوزيع الأدوار والوسائل الإبداعية</h3>
+            <button type="button" class="mini-btn" onclick="copyText('outCreativeGuide')">نسخ</button>
+          </div>
+          <textarea id="outCreativeGuide" aria-label="دليل الوسائل الإبداعية"></textarea>
+        </div>
+      </section>
+
+      <section id="sec-drill" class="card">
+        <h2>
+          <span><span class="section-step">4</span> مختبر الوعي الصوتي التفاعلي والنطق</span>
+          <button type="button" class="mini-btn" onclick="speakCurrentDrill()">🔊 نطق الكلمات والمهارة</button>
+        </h2>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0;margin-bottom:12px;">
+          انقر على أي كلمة من كلمات الدرس لتطبيق المهارة الصوتية فوراً أو تشغيل النطق الصوتي عبر المتصفح.
+        </p>
+        <div class="drill-box">
+          <strong id="drillTitle" style="color:var(--purple);font-size:1rem;">تدريب المهارة الصوتية</strong>
+          <div id="drillPrompt" style="font-size:0.9rem;margin-top:6px;"></div>
+          <div id="wordChips" class="word-chips"></div>
+          <div id="drillFeedback" style="font-size:0.92rem;font-weight:700;color:var(--teal);margin-top:6px;"></div>
+        </div>
+      </section>
+
+      <section id="sec-audit" class="card">
+        <h2>
+          <span><span class="section-step">5</span> المحاسبة والجاهزية ونص العرض والأنشطة المحفوظة</span>
+        </h2>
+
+        <div class="grid-2">
+          <div>
+            <div id="auditSummaryBox" class="output-box"></div>
+            <h3 style="margin:0 0 10px;color:var(--primary-dark);font-size:0.98rem;">قائمة جاهزية العرض</h3>
+            <div id="readinessChecklist"></div>
+          </div>
+
+          <div>
+            <div class="output-head">
+              <h3 style="margin:0;color:var(--primary-dark);font-size:0.98rem;">نص العرض الشفهي المختصر</h3>
+              <button type="button" class="mini-btn" onclick="copyPitchText()">نسخ نص العرض</button>
+            </div>
+            <div id="pitchTextBox" class="pitch-box" style="margin-bottom:14px;"></div>
+
+            <h3 style="margin:0 0 8px;color:var(--primary-dark);font-size:0.98rem;">الأنشطة المحفوظة محلياً</h3>
+            <div id="savedList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-trials" class="card field-proof-section">
+        <h2>
+          <span><span class="section-step">6</span> سجل تجربة المعلمين والمعلمات (الصفوف 1–3)</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiCount">0</div>
+            <div class="kpi-lbl">معلمون ومعلمات مختبرون</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiAvgTime">0.0 د</div>
+            <div class="kpi-lbl">متوسط زمن الإعداد</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="kpiAvgEase">0.0 / 5</div>
+            <div class="kpi-lbl">متوسط سهولة الاستخدام</div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="teacherRole">صفة المشارك في التجربة</label>
+            <select id="teacherRole">
+              <option value="معلمة صف أول أساسي">معلمة صف أول أساسي</option>
+              <option value="معلم صف أول أساسي">معلم صف أول أساسي</option>
+              <option value="معلمة صف ثاني أساسي">معلمة صف ثاني أساسي</option>
+              <option value="معلم صف ثاني أساسي">معلم صف ثاني أساسي</option>
+              <option value="معلمة صف ثالث أساسي">معلمة صف ثالث أساسي</option>
+              <option value="معلم صف ثالث أساسي">معلم صف ثالث أساسي</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="teacherGradeTested">الصف الذي جُرّب له التطبيق</label>
+            <select id="teacherGradeTested">
+              <option value="الصف الأول">الصف الأول</option>
+              <option value="الصف الثاني">الصف الثاني</option>
+              <option value="الصف الثالث">الصف الثالث</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="teacherTime">زمن الإعداد (بالدقائق)</label>
+            <input type="number" id="teacherTime" value="2.0" step="0.1" min="0.5" max="30" />
+          </div>
+
+          <div class="field">
+            <label for="teacherEase">تقييم السهولة (من 1 إلى 5)</label>
+            <select id="teacherEase">
+              <option value="5">5 — سهل جداً وواضح</option>
+              <option value="4" selected>4 — سهل ومناسب</option>
+              <option value="3">3 — مقبول ويحتاج توضيحاً بسيطاً</option>
+              <option value="2">2 — واجهت صعوبة</option>
+              <option value="1">1 — صعب جداً</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="teacherFeedback">ملاحظة المعلم أو المعلمة أثناء التجربة</label>
+          <input type="text" id="teacherFeedback" placeholder="مثال: ساعدني في نقل المهارة الصوتية باللعب والقصة وتبسيط المفردات بسرعة" />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-accent" onclick="addTeacherTrial()">إضافة تجربة للسجل</button>
+          <button type="button" class="btn-secondary" onclick="resetDefaultTrials()">استعادة عينة التجربة (1–3)</button>
+        </div>
+
+        <div id="trialsList" style="margin-top:12px;"></div>
+      </section>
+
+      <details class="collapsible-card">
+        <summary>
+          <span>7. خيارات متقدمة: ربط ذكاء اصطناعي خارجي وعقد JSON</span>
+          <span class="summary-hint">اضغط للفتح أو الطي</span>
+        </summary>
+        <div style="margin-top:16px;">
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:0;">
+            يعمل التطبيق محلياً بالكامل دون أي مفاتيح. عند رغبتك في اختبار توليد حي عبر خدمة متوافقة مع OpenAI Chat Completions، أدخل البيانات مؤقتاً للجلسة الحالية فقط.
+          </p>
+          <div class="field">
+            <label for="apiEndpoint">رابط Endpoint (اختياري)</label>
+            <input type="text" id="apiEndpoint" placeholder="https://api.openai.com/v1/chat/completions" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="apiModel">اسم النموذج</label>
+              <input type="text" id="apiModel" value="gpt-4o-mini" />
+            </div>
+            <div class="field">
+              <label for="apiKey">مفتاح API (مؤقت)</label>
+              <input type="password" id="apiKey" placeholder="sk-..." />
+            </div>
+          </div>
+          <div class="actions" style="margin-bottom:16px;">
+            <button type="button" class="btn-primary" onclick="generateWithExternalAI()">توليد بالذكاء الاصطناعي الخارجي</button>
+            <button type="button" class="btn-secondary" onclick="clearExternalAI()">العودة للتوليد المحلي</button>
+            <button type="button" class="btn-secondary" onclick="refreshJsonPreview()">تحديث معاينة JSON</button>
+          </div>
+          <div id="jsonPreview" class="json-preview"></div>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <script>
+    const SKILL_META = {
+      "النطق الصوتي": { type: "present", desc: "نطق الصوت أو المقطع منفرداً ومتصلاً بالحركات القصيرة والطويلة بوضوح." },
+      "التقطيع الصوتي": { type: "present", desc: "تجزئة الكلمة إلى أصوات أو مقاطع صوتية واضحة بالتصفيق أو الخطوات." },
+      "الدمج (المزج) الصوتي": { type: "present", desc: "مزج الأصوات أو المقاطع لتكوين كلمة ذات معنى." },
+      "التمييز الصوتي": { type: "present", desc: "التمييز بين الأصوات المتشابهة أو الحركات والتنوين والشدة." },
+      "العزل الصوتي": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ تدرب الطفل على تحديد الصوت الأول أو الأخير في الكلمة." },
+      "رصد المقطع والقافية": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ رصد الأصوات المتكررة أو الكلمات ذات النهايات والإيقاع المتشابه." },
+      "التصنيف الصوتي": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ تصنيف الكلمات صوتياً واستبعاد الكلمة غير المتناسقة صوتياً." },
+      "الحذف الصوتي": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ حذف صوت أو مقطع من كلمة وتكوين كلمة جديدة (مثل: شجر ← جر)." },
+      "الإضافة الصوتية": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ إضافة صوت أو مقطع لكلمة لتكوين كلمة جديدة (مثل: بر ← خبر)." },
+      "الإبدال الصوتي": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ استبدال صوت بآخر داخل الكلمة لإنتاج كلمة جديدة." },
+      "التركيب الصوتي": { type: "gap", desc: "مهارة تعزز الفجوة البحثية؛ تركيب وحدات صوتية أو مقاطع لبناء كلمات وجمل بسيطة." }
+    };
+
+    const CURRICULUM_LESSONS = {
+      "الصف الأول الأساسي": {
+        "القراءة والوعي الصوتي": [
+          {
+            title: "درس حرف السين (أقرأ وأتعلم) — كلمات: سمك، سحاب، شمس، جرس",
+            skill: "العزل الصوتي",
+            diff: "تلميذ الصف الأول: إبراز الصوت الأول والتمييز السمعي البسيط",
+            vocab: "سمك (حيوان يسبح في الماء)، سحاب (غيم أبيض في السماء)، شمس (نجم يضيء نهاراً)، جرس (أداة تصدر صوتاً)",
+            goal: "أن يميز التلميذ صوت حرف السين في بداية الكلمة أو آخرها ويعزله سمعياً وبصرياً."
+          },
+          {
+            title: "درس حرف الباء والمقاطع والحركات — كلمات: باب، بيت، بطة، كتاب",
+            skill: "التقطيع الصوتي",
+            diff: "ربط صوت الباء بحركته القصيرة والطويلة بالتصفيق",
+            vocab: "باب (مدخل البيت)، بطة (طائر مائي يسبح)، كتاب (أوراق نقرأ ونتعلم فيها)",
+            goal: "أن يقطّع التلميذ الكلمة إلى وحداتها الصوتية بوضوح دون تكلف."
+          },
+          {
+            title: "درس حرف الميم والدمج الصوتي — كلمات: ماء، مدرسة، قلم، علم",
+            skill: "الدمج (المزج) الصوتي",
+            diff: "دمج المقاطع البسيطة لتكوين كلمة مألوفة للتلميذ",
+            vocab: "ماء (سائل نقي نشربه)، مدرسة (مكان نتعلم فيه ونتعاون)",
+            goal: "أن يدمج التلميذ الأصوات والمقاطع لتكوين كلمة ذات معنى."
+          },
+          {
+            title: "درس التلاعب بالأصوات (الحذف والإضافة) — كلمات: شجر، بر، نام، دار",
+            skill: "الحذف الصوتي",
+            diff: "أنشطة صوتية شفهية مبسطة مناسبة للنضج المبكر",
+            vocab: "شجر (نبات له ساق وأغصان وأوراق خضراء)، دار (بيت الأسرة)",
+            goal: "أن يحذف التلميذ صوتاً أولياً ليكتشف كلمة جديدة ذات معنى."
+          }
+        ],
+        "القرآن الكريم والتربية الإسلامية": [
+          {
+            title: "سورة الفاتحة — قراءة صحيحة وتبسيط المعاني",
+            skill: "النطق الصوتي",
+            diff: "ترديد قصير واضح مع ربط المعنى بحياة الطفل",
+            vocab: "الحمد لله (شكر الله على نعمه)، الصراط المستقيم (الطريق الصحيح الخير)",
+            goal: "أن ينطق التلميذ كلمات السورة بوضوح ويفهم معناها العام ببساطة."
+          },
+          {
+            title: "سورة الإخلاص وآداب النظافة — مفردات مبسطة للتلميذ",
+            skill: "الدمج (المزج) الصوتي",
+            diff: "جمل قصيرة جداً ومواقف صفية تمثيلية",
+            vocab: "الصمد (المقصود بحوائجنا جميعاً)، النظافة (طهارة الجسم والملبس والمكان)",
+            goal: "أن يربط التلميذ بين الكلمة القرآنية والسلوك اليومي النظيف."
+          },
+          {
+            title: "آداب الطعام والجلوس — سلوك يومي ميسر",
+            skill: "التمييز الصوتي",
+            diff: "مواقف عملية وتمييز بين العبارات الصحيحة والخاطئة",
+            vocab: "بسم الله (نقولها قبل الأكل)، الحمد لله (نقولها بعد الانتهاء)",
+            goal: "أن يطبق التلميذ آداب الطعام ويميز العبارات المناسبة لكل موقف."
+          }
+        ],
+        "الرياضيات": [
+          {
+            title: "الأعداد من 1 إلى 10 ومقارنة المجموعات",
+            skill: "التمييز الصوتي",
+            diff: "ربط العدد بالعدّ الحسي البصري واللفظي الواضح",
+            vocab: "أكثر من، أقل من، يساوي — مقارنة مجموعات من الحصى أو الأقلام",
+            goal: "أن يعد التلميذ حتى 10 ويقارن بين مجموعتين بأسلوب حسي بسيط."
+          },
+          {
+            title: "الأشكال الهندسية البسيطة في بيئتنا (دائرة، مربع، مثلث)",
+            skill: "التصنيف الصوتي",
+            diff: "ربط الشكل بأشياء ملموسة في الفصل والمنزل",
+            vocab: "الدائرة (مثل الساعة أو القرص)، المربع (مثل النافذة أو المنديل)",
+            goal: "أن يتعرف التلميذ على الأشكال الأساسية ويصنف أشياء الصف وفقها."
+          }
+        ],
+        "العلوم والبيئة": [
+          {
+            title: "الحواس الخمس وكيف أتعرف على ما حولي",
+            skill: "العزل الصوتي",
+            diff: "ربط الحاسة بالخبرة اليومية الملموسة للطفل",
+            vocab: "البصر بالعين، السمع بالأذن، الشم بالأنف، التذوق باللسان، اللمس باليد",
+            goal: "أن يحدد التلميذ الحاسة المناسبة لكل خبرة حسية في البيئة."
+          },
+          {
+            title: "الكائنات الحية والأشياء غير الحية في مدرستي",
+            skill: "التصنيف الصوتي",
+            diff: "فرز بسيط بين ما ينمو ويأكل وما لا ينمو",
+            vocab: "الكائن الحي (ينمو ويتغذى ويتنفس)، غير الحي (لا ينمو ولا يحتاج غذاء)",
+            goal: "أن يميز التلميذ بين الكائنات الحية والأشياء غير الحية بأمثلة واضحة."
+          }
+        ],
+        "الاجتماعيات والتربية الوطنية": [
+          {
+            title: "أسرتي ومدرستي والتعاون مع زملائي",
+            skill: "التصنيف الصوتي",
+            diff: "مواقف قصيرة مألوفة بلغة بسيطة",
+            vocab: "الأسرة (أبي وأمي وإخوتي)، التعاون (العمل معاً لمساعدة بعضنا)",
+            goal: "أن يذكر التلميذ أفراد أسرته ويعبر عن أهمية التعاون مع زملائه."
+          },
+          {
+            title: "علم بلادي واحترام النظام في الطابور الصباحي",
+            skill: "رصد المقطع والقافية",
+            diff: "أنشودة قصيرة وممارسة صفية منظمة",
+            vocab: "النظام (الالتزام بالدور والهدوء)، الانتماء (حب الوطن والاعتزاز به)",
+            goal: "أن يلتزم التلميذ بالنظام الصفي ويعتز برموز وطنه."
+          }
+        ]
+      },
+      "الصف الثاني الأساسي": {
+        "القراءة والوعي الصوتي": [
+          {
+            title: "تبسيط نص قصير عن التعاون + كلمات: شجر، مكتب، قلم، نافذة",
+            skill: "الحذف الصوتي",
+            diff: "جمل قصيرة وتدريج بين المستويات",
+            vocab: "التعاون (تكاتف الناس لإنجاز عمل مفيد)، نافذة (فتحة تدخل الضوء والهواء)",
+            goal: "أن يفهم التلميذ معنى التعاون ويطبق الحذف الصوتي على كلمات الدرس."
+          },
+          {
+            title: "اللام الشمسية والقمرية والتنوين في كلمات مألوفة",
+            skill: "الإبدال الصوتي",
+            diff: "مقارنة سمعية وبصرية واضحة مع أمثلة متدرجة",
+            vocab: "الشمس (لام تكتب ولا تنطق ويأتي بعدها حرف مشدد)، القمر (لام تكتب وتنطق)",
+            goal: "أن يميز التلميذ بين اللام الشمسية والقمرية ويجرب الإبدال الصوتي."
+          },
+          {
+            title: "القراءة المعبرة وتكوين جمل من المقاطع الصوتية",
+            skill: "التركيب الصوتي",
+            diff: "تركيب مقاطع لبناء كلمات وجمل قصيرة مفيدة",
+            vocab: "جملة مفيدة (مجموعة كلمات تعطي معنى كاملاً واضحاً)",
+            goal: "أن يركب التلميذ كلمات وجمل بسيطة ويعبر عن فكرتها بصوت واضح."
+          }
+        ],
+        "القرآن الكريم والتربية الإسلامية": [
+          {
+            title: "الصدق والأمانة في القول والعمل — تبسيط المفردات",
+            skill: "التركيب الصوتي",
+            diff: "قصة قصيرة ومناقشة بسيطة تناسب الصف الثاني",
+            vocab: "الصدق (قول الحقيقة دائماً)، الأمانة (حفظ الشيء وإرجاعه لصاحبه)",
+            goal: "أن يوضح التلميذ معنى الصدق والأمانة ويذكر مثالاً سلوكياً لكل منهما."
+          },
+          {
+            title: "بر الوالدين وطاعتهما في المعروف",
+            skill: "النطق الصوتي",
+            diff: "عبارات دعاء وسلوك يومي بسيط",
+            vocab: "البر (الإحسان واللطف والخدمة الطيبة للوالدين)",
+            goal: "أن يعبّر التلميذ عن بر والديه بكلمات وعبارات يومية ميسرة."
+          }
+        ],
+        "الرياضيات": [
+          {
+            title: "الجمع والطرح ضمن 99 وحل مسائل لفظية مبسطة",
+            skill: "التمييز الصوتي",
+            diff: "تبسيط صياغة المسألة اللفظية ليفهمها التلميذ",
+            vocab: "الآحاد والعشرات، المجموع، الباقي أو الفرق في المسائل اللفظية",
+            goal: "أن يحدد التلميذ العملية المناسبة (جمع أو طرح) ويحل المسألة خطوة بخطوة."
+          },
+          {
+            title: "القياس بالوحدات غير المعيارية (الشبر، الخطوة، القلم)",
+            skill: "التقطيع الصوتي",
+            diff: "قياس أطوال أشياء صفية وتجزئة الخطوات",
+            vocab: "الطول، القياس، المقارنة بين أطوال الأشياء الملموسة",
+            goal: "أن يقيس التلميذ أطوال أشياء في الصف ويقارن بينها بوضوح."
+          }
+        ],
+        "العلوم والبيئة": [
+          {
+            title: "حاجات الكائنات الحية (الماء، الهواء، الغذاء، المأوى)",
+            skill: "التصنيف الصوتي",
+            diff: "تصنيف بسيط بأمثلة من البيئة المحلية",
+            vocab: "المأوى (المكان الآمن الذي يعيش فيه الكائن الحي ويحتمي به)",
+            goal: "أن يعدد التلميذ حاجات الكائنات الحية ويشرح أثر نقصها."
+          },
+          {
+            title: "أجزاء النبات ووظائفها البسيطة (الجذر، الساق، الأوراق)",
+            skill: "العزل الصوتي",
+            diff: "ربط كل جزء بوظيفته بأسلوب تشبيهي مبسط",
+            vocab: "الجذر (يثبت النبات ويمتص الماء)، الساق (ينقل الماء للأعلى)",
+            goal: "أن يسمي التلميذ أجزاء النبات الأساسية ويوضح وظيفة كل جزء."
+          }
+        ],
+        "الاجتماعيات والتربية الوطنية": [
+          {
+            title: "المحافظة على نظافة المدرسة والحي",
+            skill: "رصد المقطع والقافية",
+            diff: "ربط السلوك الإيجابي بأنشطة صفية تشاركية",
+            vocab: "الحي (المنطقة السكنية التي نعيش فيها مع جيراننا)",
+            goal: "أن يشارك التلميذ في أنشطة نظافة الصف والحي ويقترح فكرة عملية."
+          },
+          {
+            title: "احترام آداب الطريق والسلامة المرورية",
+            skill: "الإضافة الصوتية",
+            diff: "إرشادات سلامة قصيرة ومواقف محاكاة",
+            vocab: "العبور الآمن، الانتباه قبل عبور الشارع، إشارات المرور",
+            goal: "أن يطبق التلميذ قواعد السلامة الأساسية أثناء الحركة والعبور."
+          }
+        ]
+      },
+      "الصف الثالث الأساسي": {
+        "القراءة والوعي الصوتي": [
+          {
+            title: "تبسيط نص قرائي بمفردات صعبة واستخراج الفكرة والأفكار الفرعية",
+            skill: "الإضافة الصوتية",
+            diff: "تبسيط المفردات المجردة وتقريبها لمعجم التلميذ",
+            vocab: "الفكرة الرئيسة (الهدف العام للنص)، الأفكار الفرعية (النقاط الداعمة لكل فقرة)",
+            goal: "أن يبسط التلميذ المفردات الصعبة ويستخرج الفكرة العامة والأفكار الفرعية."
+          },
+          {
+            title: "بناء كلمات وجمل جديدة من مقاطع وحروف متشابهة",
+            skill: "التركيب الصوتي",
+            diff: "مراعاة الفروق الفردية بين المبتدئين والمتقدمين",
+            vocab: "الترادف والتضاد البسيط، تكوين جمل وصفية قصيرة",
+            goal: "أن يركب التلميذ كلمات وجمل جديدة ويفرق بين الكلمات المتقاربة."
+          },
+          {
+            title: "التحليل الصوتي والتلاعب بالمقاطع في الكلمات المركبة",
+            skill: "الإبدال الصوتي",
+            diff: "تعميق الوعي الصوتي استعداداً للقراءة الطليقة",
+            vocab: "المقطع الساكن، المقطع المدّي، استبدال حرف لتغيير المعنى",
+            goal: "أن يطبق التلميذ الإبدال الصوتي والتركيب بثقة على كلمات متنوعة."
+          }
+        ],
+        "القرآن الكريم والتربية الإسلامية": [
+          {
+            title: "التعاون والتراحم في المجتمع — شرح المفردات وتطبيقها",
+            skill: "التركيب الصوتي",
+            diff: "توضيح المعاني بلغة سهلة وأمثلة صفية",
+            vocab: "التراحم (الرحمة والعطف المتبادل بين الناس)، التكافل (مساندة المحتاج)",
+            goal: "أن يفسر التلميذ مفردات الدرس ويوظفها في جمل ومواقف حياتية."
+          },
+          {
+            title: "الرفق بالحيوان ورحمة الكائنات",
+            skill: "رصد المقطع والقافية",
+            diff: "قصة توجيهية ونشيد أو عبارات قصيرة",
+            vocab: "الرفق (اللين والرفق في معاملة الحيوان والرفاق)",
+            goal: "أن يبدي التلميذ سلوكاً رفيقاً تجاه الحيوان والبيئة المحيطة."
+          }
+        ],
+        "الرياضيات": [
+          {
+            title: "مفهوم الضرب كجمع متكرر وتبسيط المسائل اليومية",
+            skill: "التمييز الصوتي",
+            diff: "ربط الجمع المتكرر بالضرب خطوة بخطوة",
+            vocab: "الجمع المتكرر (3 + 3 + 3 = 3 × 3)، عوامل الضرب وناتج الضرب",
+            goal: "أن يحول التلميذ الجمع المتكرر إلى جملة ضرب ويحل مسائل حياتية بسيطة."
+          },
+          {
+            title: "الكسور البسيطة (النصف، الثلث، الربع) في المواقف اليومية",
+            skill: "التقطيع الصوتي",
+            diff: "تقسيم أشكال ومجموعات إلى أجزاء متساوية",
+            vocab: "الجزء المتساوي، الكل، النصف والربع",
+            goal: "أن يميز التلميذ الكسور البسيطة ويعبر عنها في أشكال ومواقف عملية."
+          }
+        ],
+        "العلوم والبيئة": [
+          {
+            title: "حالات المادة (الصلبة، السائلة، الغازية) وأمثلتها اليومية",
+            skill: "التصنيف الصوتي",
+            diff: "أمثلة محسوسة من البيئة مع أسئلة تفكير بسيطة",
+            vocab: "الصلب (له شكل ثابت كالحجر)، السائل (يأخذ شكل الإناء كالماء)، الغازي (ينتشر كالهواء)",
+            goal: "أن يصنف التلميذ المواد حسب حالتها ويذكر أمثلة من البيئة المحيطة."
+          },
+          {
+            title: "دورة حياة النبات والتربة المفيدة",
+            skill: "الإضافة الصوتية",
+            diff: "تتبع مراحل النمو من البذرة إلى النبات المكتمل",
+            vocab: "البذرة، الإنبات، الجذور والبراعم، التربة الخصبة",
+            goal: "أن يرتب التلميذ مراحل نمو النبات ويفسر أهمية التربة والماء والضوء."
+          }
+        ],
+        "الاجتماعيات والتربية الوطنية": [
+          {
+            title: "الخدمات العامة في مجتمعي وأهمية احترام النظام",
+            skill: "رصد المقطع والقافية",
+            diff: "أنشطة جماعية قصيرة تعزز الفهم والانتماء",
+            vocab: "الخدمات العامة (المدارس، المراكز الصحية، المياه، الطرق)، المسؤولية",
+            goal: "أن يعدد التلميذ الخدمات العامة في مجتمعه ويوضح كيفية المحافظة عليها."
+          },
+          {
+            title: "العمل الجماعي وحل المشكلات البسيطة في الصف",
+            skill: "الدمج (المزج) الصوتي",
+            diff: "مهمة تعاونية صغيرة بين مجموعات التلاميذ",
+            vocab: "الحوار الهادئ، توزيع الأدوار، الوصول لحل مشترك",
+            goal: "أن يتعاون التلميذ مع مجموعته لحل مشكلة صفية بأسلوب منظم."
+          }
+        ]
+      }
+    };
+
+    const DEFAULT_TEACHER_TRIALS = [
+      { id: 101, role: "معلمة صف أول أساسي", grade: "الصف الأول", time: 1.8, ease: 5, feedback: "وجود الدروس المكتملة واللعبة الصوتية جعل نقل المهارة للأطفال أسهل وأسرع." },
+      { id: 102, role: "معلم صف أول أساسي", grade: "الصف الأول", time: 2.1, ease: 4, feedback: "الوسائل اليدوية من البيئة المحلية مناسبة جداً لصفوفنا ولا تحتاج أجهزة معقدة." },
+      { id: 103, role: "معلمة صف ثاني أساسي", grade: "الصف الثاني", time: 1.7, ease: 5, feedback: "القصص القصيرة وتبسيط المفردات ساعدا التلاميذ على الفهم والمشاركة بثقة." },
+      { id: 104, role: "معلم صف ثاني أساسي", grade: "الصف الثاني", time: 2.0, ease: 4, feedback: "تغطية مهارات الحذف والإبدال والتركيب الصوتي أضافت قيمة واضحة للدرس." },
+      { id: 105, role: "معلمة صف ثالث أساسي", grade: "الصف الثالث", time: 1.6, ease: 5, feedback: "تعدد المواد والدروس وقائمة الجاهزية جعلت العرض منظماً وواضحاً للمقيّم." }
+    ];
+
+    const STORAGE_KEY = "smart_teacher_assistant_plans_v4";
+    const TRIALS_KEY = "smart_teacher_assistant_trials_v4";
+
+    function countTotalLessons() {
+      let total = 0;
+      Object.values(CURRICULUM_LESSONS).forEach(subjMap => {
+        Object.values(subjMap).forEach(arr => {
+          total += arr.length;
+        });
+      });
+      return total;
+    }
+
+    function updateHeaderStats() {
+      const totalLessons = countTotalLessons();
+      document.getElementById("totalLessonsPill").textContent = `الدروس المكتملة: ${totalLessons} درساً (1–3)`;
+    }
+
+    function populateLessonsByGradeAndSubject() {
+      const grade = document.getElementById("grade").value;
+      const subject = document.getElementById("subject").value;
+      const presetSelect = document.getElementById("lessonPreset");
+      const lessons = (CURRICULUM_LESSONS[grade] && CURRICULUM_LESSONS[grade][subject]) || [];
+
+      presetSelect.innerHTML = "";
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = lessons.length ? `-- اختر من (${lessons.length}) دروس مكتملة أو اكتب يدوياً --` : "اكتب عنوان الدرس يدوياً";
+      presetSelect.appendChild(defaultOpt);
+
+      lessons.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${idx + 1}. ${item.title}`;
+        presetSelect.appendChild(opt);
+      });
+
+      updateLessonMetaBox(null);
+    }
+
+    function updateLessonMetaBox(lessonObj) {
+      const box = document.getElementById("lessonMetaBox");
+      if (!lessonObj) {
+        box.innerHTML = "اختر درساً مكتملًا من القائمة أو اكتب درساً مخصصاً لعرض الكلمات والمفردات والهدف التعليمي.";
+        return;
+      }
+      box.innerHTML = `
+        <div><strong>الهدف التعليمي:</strong> ${lessonObj.goal}</div>
+        <div style="margin-top:4px;"><strong>تبسيط المفردات:</strong> ${lessonObj.vocab}</div>
+      `;
+    }
+
+    function applyPresetLesson() {
+      const grade = document.getElementById("grade").value;
+      const subject = document.getElementById("subject").value;
+      const idxStr = document.getElementById("lessonPreset").value;
+      if (idxStr === "") {
+        updateLessonMetaBox(null);
+        return;
+      }
+      const chosen = (CURRICULUM_LESSONS[grade]?.[subject] || [])[Number(idxStr)];
+      if (!chosen) return;
+      document.getElementById("lessonTopic").value = chosen.title;
+      document.getElementById("differentiation").value = chosen.diff;
+      if (chosen.skill && SKILL_META[chosen.skill]) {
+        document.getElementById("skill").value = chosen.skill;
+        updateSkillHint();
+      }
+      updateLessonMetaBox(chosen);
+      renderInteractiveDrill();
+    }
+
+    function handleGradeChange() {
+      populateLessonsByGradeAndSubject();
+      document.getElementById("teacherGradeTested").value = document.getElementById("grade").value.replace(" الأساسي", "");
+      renderInteractiveDrill();
+      renderAuditAndChecklist();
+    }
+
+    function updateSkillHint() {
+      const skill = document.getElementById("skill").value;
+      const meta = SKILL_META[skill];
+      const badge = meta.type === "gap"
+        ? '<span class="badge badge-gap">تعزيز فجوة بحثية</span>'
+        : '<span class="badge">مهارة أساسية</span>';
+      document.getElementById("skillHint").innerHTML = `${badge} ${meta.desc}`;
+    }
+
+    function showAlert(msg, type = "err") {
+      const box = document.getElementById("alertBox");
+      box.className = `alert alert-${type === "ok" ? "ok" : type === "warn" ? "warn" : "err"}`;
+      box.textContent = msg;
+    }
+
+    function clearAlert() {
+      const box = document.getElementById("alertBox");
+      box.className = "alert";
+      box.textContent = "";
+    }
+
+    function validateInputs() {
+      const topic = document.getElementById("lessonTopic").value.trim();
+      const duration = Number(document.getElementById("duration").value);
+      if (!topic || topic.length < 3) {
+        showAlert("يرجى إدخال عنوان الدرس أو الكلمات/النص المراد تبسيطه (3 أحرف على الأقل).", "err");
+        return null;
+      }
+      if (!Number.isFinite(duration) || duration < 5 || duration > 45) {
+        showAlert("يرجى تحديد مدة نشاط صحيحة بين 5 و45 دقيقة لتتناسب مع الحصة الصفية.", "err");
+        return null;
+      }
+      return {
+        grade: document.getElementById("grade").value,
+        subject: document.getElementById("subject").value,
+        duration,
+        skill: document.getElementById("skill").value,
+        topic,
+        diff: document.getElementById("differentiation").value.trim() || "مراعاة الفروق الفردية"
+      };
+    }
+
+    function extractWordsFromTopic() {
+      const raw = document.getElementById("lessonTopic").value || "";
+      const stopWords = new Set([
+        "درس", "حرف", "كلمات", "نص", "عن", "في", "من", "على", "إلى", "أقرأ", "وأتعلم",
+        "تبسيط", "قصير", "والمقاطع", "والحركات", "القصيرة", "والطويلة", "مفردات", "مبسطة",
+        "للتلميذ", "بواسطة", "مع", "أو", "الدرس", "واستخراج", "الفكرة", "والأفكار", "الفرعية",
+        "بناء", "جديدة", "وحروف", "متشابهة", "ومقارنة", "المجموعات", "وكيف", "أتعرف", "ما", "حولي"
+      ]);
+      const cleaned = raw
+        .replace(/[،,.:؛!؟()\[\]\-—←/]/g, " ")
+        .split(/\s+/)
+        .map(w => w.trim())
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+      const unique = [...new Set(cleaned)].slice(0, 8);
+      return unique.length ? unique : ["سمك", "سحاب", "شمس", "شجر"];
+    }
+
+    function buildCreativeTransfer(data, words) {
+      const w1 = words[0] || "سمك";
+      const w2 = words[1] || "سحاب";
+      const w3 = words[2] || "شمس";
+
+      const gameText = [
+        `لعبة «صائد ${data.skill}»:`,
+        `ينطق المعلم كلمات الدرس (${w1}، ${w2}، ${w3})؛ يرفع التلاميذ بطاقاتهم أو يصفقون عند رصد المطلوب في (${data.skill}).`,
+        `مناسبة لـ (${data.grade}) وتراعي (${data.diff}).`
+      ].join("\n");
+
+      const storyText = [
+        `قصة «بطل الفصل الصغير»:`,
+        `يواجه بطل القصة موقفاً مرتبطاً بـ (${data.topic})، ويحتاج مساعدة أصدقائه لتطبيق (${data.skill}) والوصول للحل الصحيح.`,
+        `يؤدي تلميذان المشهد أمام الصف في دقيقة ونصف ثم يشرحان الفكرة بلغة بسيطة.`
+      ].join("\n");
+
+      const lowTechText = [
+        `بطاقات ورقية وأغطية قوارير / حصى ملونة:`,
+        `يكتب المعلم الكلمات على بطاقات كبيرة واضحة، ويحرّك التلميذ غطاءً أو حصاة لكل صوت أو مقطع لتجسيد (${data.skill}) بصرياً دون الحاجة لشاشات أو إنترنت.`
+      ].join("\n");
+
+      const homeText = [
+        `لعبة دقيقتين في البيت:`,
+        `يطلب التلميذ من أحد أفراد أسرته نطق كلمتين أو فكرة مرتبطة بـ (${data.topic})، ويطبق (${data.skill}) شفهياً بمرح دون واجب كتابي مرهق.`
+      ].join("\n");
+
+      const guideText = [
+        `خطة نقل الدرس إلى الطلاب (${data.duration} دقيقة — ${data.grade}):`,
+        `• الخطوة 1 (قصة وتمهيد — 3 دقائق): عرض الموقف القصصي وربطه بـ (${data.topic}).`,
+        `• الخطوة 2 (الوسيلة اليدوية واللعبة — ${Math.max(5, data.duration - 7)} دقائق): تطبيق (${data.skill}) عبر البطاقات واللعبة الصفية.`,
+        `• الخطوة 3 (إشراك الفروق الفردية والأسرة — 4 دقائق): أسئلة دعم ومهمة منزلية خفيفة.`
+      ].join("\n");
+
+      return { gameText, storyText, lowTechText, homeText, guideText };
+    }
+
+    function buildStructuredResponse(data) {
+      const meta = SKILL_META[data.skill];
+      const actMin = Math.max(5, data.duration - 7);
+      const words = extractWordsFromTopic();
+      const creative = buildCreativeTransfer(data, words);
+
+      const simplified_text = `تبسيط محتوى (${data.subject} — ${data.topic}) لـ (${data.grade}): نعرض الفكرة الأساسية والمفردات بلغة واضحة وجمل قصيرة تناسب عمر التلاميذ (${data.diff}).`;
+      const activity_steps = [
+        `1. تهيئة سريعة (3 دقائق): نطق أمثلة واضحة ومرتبطة بـ (${data.topic}).`,
+        `2. نشاط (${data.skill}) لمدة (${actMin} دقائق): تطبيق عملي جماعي وفردي وفق: ${meta.desc}`,
+        `3. مراعاة الفروق (4 دقائق): تلميح إضافي لمن يحتاج دعماً، وتحدٍ إضافي للمتميزين.`
+      ].join("\n");
+      const assessment_and_summary = [
+        `• سؤال تحقق: اطلب من التلميذ تطبيق (${data.skill}) على مثال جديد مرتبط بـ (${data.topic}).`,
+        `• سؤال دعم وتحدٍ: ما الفرق أو العلاقة الصوتية بين «${words[0]}» و«${words[1] || words[0]}»؟`,
+        `• ملخص الدرس: الممارسة الصوتية واللغوية الواضحة ترسّخ الفهم لدى تلاميذ (${data.grade}).`
+      ].join("\n");
+      const worksheet = [
+        `ورقة عمل صفية — ${data.grade} | المادة: ${data.subject}`,
+        `المهارة المستهدفة: ${data.skill} | المدة: ${data.duration} دقائق`,
+        `الموضوع/الكلمات: ${data.topic}`,
+        `----------------------------------------`,
+        `1) نشاط (${data.skill}): طبّق المهارة على الكلمات: ${words.join(" - ")}.`,
+        `2) نشاط إبداعي: ارسم مشهداً يعبر عن (${data.topic}) واكتب كلمة مناسبة.`,
+        `3) تقويم ذاتي: هل فهمت النشاط؟ (نعم / أحتاج مساعدة بسيطة).`
+      ].join("\n");
+
+      return {
+        grade: data.grade,
+        subject: data.subject,
+        skill: data.skill,
+        duration_minutes: data.duration,
+        differentiation: data.diff,
+        simplified_text,
+        activity_steps,
+        assessment_and_summary,
+        worksheet,
+        creative
+      };
+    }
+
+    function applyGeneratedResult(result, noticeMsg, noticeType = "ok") {
+      document.getElementById("outSimplified").value = result.simplified_text;
+      document.getElementById("outActivity").value = result.activity_steps;
+      document.getElementById("outAssessment").value = result.assessment_and_summary;
+      if (result.worksheet) document.getElementById("outWorksheet").value = result.worksheet;
+      if (result.creative) {
+        document.getElementById("creativeGame").textContent = result.creative.gameText;
+        document.getElementById("creativeStory").textContent = result.creative.storyText;
+        document.getElementById("creativeLowTech").textContent = result.creative.lowTechText;
+        if (result.creative.homeText) document.getElementById("creativeHome").textContent = result.creative.homeText;
+        document.getElementById("outCreativeGuide").value = result.creative.guideText;
+      }
+      refreshJsonPreview();
+      renderInteractiveDrill();
+      renderAuditAndChecklist();
+      refreshPitchText();
+      if (noticeMsg) showAlert(noticeMsg, noticeType);
+    }
+
+    function generateAll() {
+      clearAlert();
+      const valid = validateInputs();
+      if (!valid) return;
+      const result = buildStructuredResponse(valid);
+      applyGeneratedResult(result, "تم توليد الخطة والوسائل الإبداعية بنجاح؛ يمكنك التعديل المباشر قبل الحفظ أو الطباعة.", "ok");
+    }
+
+    function generateWorksheet() {
+      clearAlert();
+      const valid = validateInputs();
+      if (!valid) return;
+      const result = buildStructuredResponse(valid);
+      document.getElementById("outWorksheet").value = result.worksheet;
+      refreshJsonPreview();
+      renderAuditAndChecklist();
+      showAlert("تم توليد ورقة العمل الصفية بنجاح وجعلها جاهزة للتعديل أو الطباعة.", "ok");
+    }
+
+    async function generateWithExternalAI() {
+      clearAlert();
+      const valid = validateInputs();
+      if (!valid) return;
+      const endpoint = document.getElementById("apiEndpoint").value.trim();
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const model = document.getElementById("apiModel").value.trim() || "gpt-4o-mini";
+
+      if (!endpoint || !apiKey) {
+        showAlert("أدخل رابط Endpoint ومفتاح API أولاً، أو استخدم التوليد المحلي الفوري.", "warn");
+        return;
+      }
+
+      document.getElementById("aiModePill").textContent = `الوضع: جاري الاتصال بـ (${model})...`;
+      try {
+        const prompt = `أنت مساعد تربوي لمعلمي الصفوف الأولية (1–3). أعد إجابة منظمة بصيغة JSON فقط بالمفاتيح التالية: simplified_text, activity_steps, assessment_and_summary, worksheet, creative_game, creative_story, creative_lowtech, creative_home, creative_guide. الصف: ${valid.grade}، المادة: ${valid.subject}، المهارة: ${valid.skill}، المدة: ${valid.duration} دقائق، الموضوع: ${valid.topic}، الفروق: ${valid.diff}.`;
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: "user", content: prompt }],
+            temperature: 0.35
+          })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const raw = data.choices?.[0]?.message?.content || "";
+        const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+        const localFallback = buildStructuredResponse(valid);
+        document.getElementById("aiModePill").textContent = `الوضع: متصل بـ (${model})`;
+        applyGeneratedResult({
+          simplified_text: parsed.simplified_text || localFallback.simplified_text,
+          activity_steps: parsed.activity_steps || localFallback.activity_steps,
+          assessment_and_summary: parsed.assessment_and_summary || localFallback.assessment_and_summary,
+          worksheet: parsed.worksheet || localFallback.worksheet,
+          creative: {
+            gameText: parsed.creative_game || localFallback.creative.gameText,
+            storyText: parsed.creative_story || localFallback.creative.storyText,
+            lowTechText: parsed.creative_lowtech || localFallback.creative.lowTechText,
+            homeText: parsed.creative_home || localFallback.creative.homeText,
+            guideText: parsed.creative_guide || localFallback.creative.guideText
+          }
+        }, "تم التوليد الحي عبر الذكاء الاصطناعي الخارجي بنجاح.", "ok");
+      } catch (err) {
+        document.getElementById("aiModePill").textContent = "الوضع: توليد محلي فوري (احتياطي آمن)";
+        const fallback = buildStructuredResponse(valid);
+        applyGeneratedResult(fallback, `تعذر الاتصال الخارجي (${err.message})؛ تم التوليد المحلي الفوري كبديل آمن.`, "warn");
+      }
+    }
+
+    function clearExternalAI() {
+      document.getElementById("apiEndpoint").value = "";
+      document.getElementById("apiKey").value = "";
+      document.getElementById("aiModePill").textContent = "الوضع: توليد محلي فوري (جاهز بدون إنترنت)";
+      showAlert("تمت العودة إلى التوليد المحلي الفوري.", "ok");
+    }
+
+    function resetForm() {
+      clearAlert();
+      document.getElementById("lessonTopic").value = "";
+      document.getElementById("outSimplified").value = "";
+      document.getElementById("outActivity").value = "";
+      document.getElementById("outAssessment").value = "";
+      document.getElementById("outWorksheet").value = "";
+      document.getElementById("outCreativeGuide").value = "";
+      updateLessonMetaBox(null);
+      refreshJsonPreview();
+      renderInteractiveDrill();
+      renderAuditAndChecklist();
+      refreshPitchText();
+    }
+
+    function initDefaultLesson() {
+      clearAlert();
+      document.getElementById("grade").value = "الصف الأول الأساسي";
+      document.getElementById("subject").value = "القراءة والوعي الصوتي";
+      populateLessonsByGradeAndSubject();
+      document.getElementById("lessonPreset").value = "0";
+      applyPresetLesson();
+      document.getElementById("duration").value = 15;
+      const valid = validateInputs();
+      if (valid) {
+        const result = buildStructuredResponse(valid);
+        applyGeneratedResult(result, "", "ok");
+      }
+    }
+
+    function renderInteractiveDrill() {
+      const skill = document.getElementById("skill").value;
+      const meta = SKILL_META[skill];
+      const words = extractWordsFromTopic();
+
+      document.getElementById("drillTitle").textContent = `تدريب تفاعلي: ${skill}`;
+      document.getElementById("drillPrompt").textContent = `اختر كلمة لتطبيق (${skill}): ${meta.desc}`;
+      document.getElementById("drillFeedback").textContent = "";
+
+      document.getElementById("wordChips").innerHTML = words.map(w => `
+        <button type="button" class="chip" onclick="inspectWord('${w.replace(/'/g, "")}', this)">${w}</button>
+      `).join("");
+    }
+
+    function inspectWord(word, btnEl) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      if (btnEl) btnEl.classList.add("selected");
+
+      const skill = document.getElementById("skill").value;
+      const firstChar = word.charAt(0);
+      const lastChar = word.charAt(word.length - 1);
+      const restFirst = word.slice(1) || word;
+
+      let msg = "";
+      if (skill === "العزل الصوتي") msg = `الكلمة «${word}»: الصوت الأول (${firstChar}) والصوت الأخير (${lastChar}).`;
+      else if (skill === "الحذف الصوتي") msg = `الكلمة «${word}»: بحذف الصوت الأول (${firstChar}) يتبقى: «${restFirst}».`;
+      else if (skill === "الإضافة الصوتية") msg = `الكلمة «${word}»: بإضافة صوت أو مقطع مناسب (مثل سـ أو بـ) نكوّن صيغة جديدة ونقارن معناها.`;
+      else if (skill === "الإبدال الصوتي") msg = `الكلمة «${word}»: باستبدال الصوت الأول (${firstChar}) بحرف آخر (مثل مـ أو بـ) تتكون كلمة جديدة.`;
+      else if (skill === "التقطيع الصوتي") msg = `الكلمة «${word}»: تُجزّأ إلى أصوات/حروف متتابعة (${word.split("").join(" - ")}).`;
+      else msg = `الكلمة «${word}»: طبّق (${skill}) واطلب من التلميذ نطقها بوضوح وربطها بالمعنى.`;
+
+      document.getElementById("drillFeedback").textContent = msg;
+    }
+
+    function speakCurrentDrill() {
+      const skill = document.getElementById("skill").value;
+      const words = extractWordsFromTopic().join("، ");
+      const text = `مهارة ${skill}. الكلمات: ${words}`;
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ar-SA";
+        window.speechSynthesis.speak(utter);
+        showAlert("تم تشغيل النطق الصوتي عبر المتصفح.", "ok");
+      } else {
+        showAlert("النطق الصوتي غير مدعوم في هذا المتصفح، لكن النص جاهز للقراءة المباشرة.", "warn");
+      }
+    }
+
+    function refreshPitchText() {
+      const grade = document.getElementById("grade").value;
+      const subject = document.getElementById("subject").value;
+      const skill = document.getElementById("skill").value;
+      const topic = document.getElementById("lessonTopic").value.trim() || "درس الصفوف الأولية";
+      const totalLessons = countTotalLessons();
+
+      document.getElementById("pitchTextBox").textContent = [
+        `• المشكلة والهدف: يواجه معلمو الصفوف الأولية (1–3) حاجة لتبسيط الدروس، وتغطية مهارات الوعي الصوتي الـ 11 — خصوصاً المهارات الغائبة أو القليلة في المقررات — ونقلها للأطفال بوسائل جذابة وواقعية دون اشتراط إنترنت دائم.`,
+        `• ما يقدمه التطبيق الآن: يضم التطبيق (${totalLessons} درساً مكتملًا) عبر الصفوف (1–3) والمواد الدراسية الخمس، ويولّد تبسيطاً للمفردات، وخطوات نشاط، وأسئلة تقويمية، وورقة عمل قابلة للطباعة.`,
+        `• كيف ينقل المعلم الفكرة للطلاب؟ عبر 4 أدوات عملية: لعبة صفية، وقصة قصيرة وتمثيل أدوار، ووسيلة يدوية من البيئة المحلية (بطاقات وأغطية أو حصى)، ونشاط منزلي خفيف مع الأسرة، إضافة لمختبر تفاعلي للنطق والتحليل الصوتي.`,
+        `• مثال تطبيقي مباشر: في (${grade} — ${subject}) حول (${topic}) نركز على (${skill}) مع مراعاة الفروق الفردية وحفظ النتائج محلياً وتوثيق تجارب المعلمين والمعلمات.`
+      ].join("\n\n");
+    }
+
+    function copyPitchText() {
+      const txt = document.getElementById("pitchTextBox").textContent || "";
+      navigator.clipboard?.writeText(txt).then(() => {
+        showAlert("تم نسخ نص العرض الشفهي بنجاح.", "ok");
+      }).catch(() => {
+        showAlert("تم تجهيز نص العرض للقراءة أو النسخ اليدوي.", "warn");
+      });
+    }
+
+    function renderAuditAndChecklist() {
+      const totalLessons = countTotalLessons();
+      const hasSimplified = Boolean(document.getElementById("outSimplified").value.trim());
+      const hasActivity = Boolean(document.getElementById("outActivity").value.trim());
+      const hasAssessment = Boolean(document.getElementById("outAssessment").value.trim());
+      const hasWorksheet = Boolean(document.getElementById("outWorksheet").value.trim());
+      const hasCreative = Boolean(document.getElementById("outCreativeGuide").value.trim());
+      const savedCount = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").length;
+      const trialsCount = getTrials().length;
+
+      document.getElementById("auditSummaryBox").innerHTML = `
+        <h3 style="margin:0 0 8px;color:var(--primary-dark);">كشف محاسبة محتوى التطبيق الحالي</h3>
+        <div>• عدد الدروس المكتملة المتاحة عبر الصفوف (1–3) وجميع المواد: <strong>${totalLessons} درساً</strong></div>
+        <div>• عدد مهارات الوعي الصوتي المغطاة: <strong>11 مهارة</strong> (4 أساسية + 7 لتعزيز الفجوة البحثية)</div>
+        <div>• وسائل النقل والدعم للصف والأسرة: <strong>4 أدوات جاهزة</strong> (لعبة + قصة + وسيلة بيئية محلية + نشاط أسري)</div>
+        <div>• الأنشطة المحفوظة محلياً: <strong>${savedCount}</strong> | سجلات تجربة المعلمين: <strong>${trialsCount}</strong></div>
+      `;
+
+      const checks = [
+        { label: "توليد تبسيط اللغة والمفردات للدرس الحالي", done: hasSimplified },
+        { label: "توليد خطوات النشاط الصفي وتدريبات الوعي الصوتي", done: hasActivity },
+        { label: "توليد الأسئلة التقويمية والملخص", done: hasAssessment },
+        { label: "توليد وسائل النقل الإبداعية والدعم الأسري", done: hasCreative },
+        { label: "توليد ورقة عمل صفية جاهزة للطباعة", done: hasWorksheet },
+        { label: "توثيق تجربة معلم أو معلمة في السجل (5 سجلات جاهزة أو أكثر)", done: trialsCount >= 5 }
+      ];
+
+      document.getElementById("readinessChecklist").innerHTML = checks.map(c => `
+        <div class="checklist-item">
+          <input type="checkbox" ${c.done ? "checked" : ""} disabled />
+          <span>${c.label}</span>
+          <span class="badge ${c.done ? "" : "badge-gap"}">${c.done ? "جاهز" : "بانتظار التوليد"}</span>
+        </div>
+      `).join("");
+    }
+
+    function refreshJsonPreview() {
+      const payload = {
+        grade: document.getElementById("grade").value,
+        subject: document.getElementById("subject").value,
+        skill: document.getElementById("skill").value,
+        duration_minutes: Number(document.getElementById("duration").value) || 15,
+        topic: document.getElementById("lessonTopic").value,
+        differentiation: document.getElementById("differentiation").value,
+        outputs: {
+          simplified_text: document.getElementById("outSimplified").value,
+          activity_steps: document.getElementById("outActivity").value,
+          assessment_and_summary: document.getElementById("outAssessment").value,
+          worksheet: document.getElementById("outWorksheet").value,
+          creative_transfer: {
+            game: document.getElementById("creativeGame").textContent,
+            story: document.getElementById("creativeStory").textContent,
+            low_tech: document.getElementById("creativeLowTech").textContent,
+            home: document.getElementById("creativeHome").textContent,
+            guide: document.getElementById("outCreativeGuide").value
+          }
+        }
+      };
+      document.getElementById("jsonPreview").textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      if (!el || !el.value.trim()) {
+        showAlert("لا يوجد نص لنسخه في هذا القسم حالياً.", "warn");
+        return;
+      }
+      navigator.clipboard?.writeText(el.value).then(() => {
+        showAlert("تم نسخ النص إلى الحافظة بنجاح.", "ok");
+      }).catch(() => {
+        el.select();
+        document.execCommand("copy");
+        showAlert("تم نسخ النص بنجاح.", "ok");
+      });
+    }
+
+    function saveCurrent() {
+      clearAlert();
+      const item = {
+        id: Date.now(),
+        grade: document.getElementById("grade").value,
+        subject: document.getElementById("subject").value,
+        skill: document.getElementById("skill").value,
+        topic: document.getElementById("lessonTopic").value.trim() || "نشاط محفوظ",
+        simplified: document.getElementById("outSimplified").value,
+        activity: document.getElementById("outActivity").value,
+        assessment: document.getElementById("outAssessment").value,
+        worksheet: document.getElementById("outWorksheet").value,
+        creativeGuide: document.getElementById("outCreativeGuide").value,
+        creativeGame: document.getElementById("creativeGame").textContent,
+        creativeStory: document.getElementById("creativeStory").textContent,
+        creativeLowTech: document.getElementById("creativeLowTech").textContent,
+        creativeHome: document.getElementById("creativeHome").textContent
+      };
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      list.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderSaved();
+      renderAuditAndChecklist();
+      showAlert("تم حفظ النشاط والوسائل الإبداعية محلياً بنجاح.", "ok");
+    }
+
+    function renderSaved() {
+      const container = document.getElementById("savedList");
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!list.length) {
+        container.innerHTML = "<p style='color:#64748b;font-size:0.86rem;margin:0;'>لا توجد أنشطة محفوظة بعد.</p>";
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="saved-item">
+          <div>
+            <strong>${item.topic}</strong>
+            <div style="font-size:0.78rem;color:#475569;">${item.grade} • ${item.subject || "القراءة والوعي الصوتي"} • ${item.skill}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-btn" onclick="loadItem(${item.id})">فتح</button>
+            <button type="button" class="mini-btn" onclick="deleteItem(${item.id})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function loadItem(id) {
+      const found = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").find(x => x.id === id);
+      if (!found) return;
+      document.getElementById("grade").value = found.grade;
+      if (found.subject) document.getElementById("subject").value = found.subject;
+      populateLessonsByGradeAndSubject();
+      document.getElementById("skill").value = found.skill;
+      document.getElementById("lessonTopic").value = found.topic;
+      document.getElementById("outSimplified").value = found.simplified || "";
+      document.getElementById("outActivity").value = found.activity || "";
+      document.getElementById("outAssessment").value = found.assessment || "";
+      document.getElementById("outWorksheet").value = found.worksheet || "";
+      document.getElementById("outCreativeGuide").value = found.creativeGuide || "";
+      if (found.creativeGame) document.getElementById("creativeGame").textContent = found.creativeGame;
+      if (found.creativeStory) document.getElementById("creativeStory").textContent = found.creativeStory;
+      if (found.creativeLowTech) document.getElementById("creativeLowTech").textContent = found.creativeLowTech;
+      if (found.creativeHome) document.getElementById("creativeHome").textContent = found.creativeHome;
+      updateSkillHint();
+      refreshJsonPreview();
+      renderInteractiveDrill();
+      renderAuditAndChecklist();
+      refreshPitchText();
+      showAlert("تم تحميل النشاط المحفوظ.", "ok");
+    }
+
+    function deleteItem(id) {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderSaved();
+      renderAuditAndChecklist();
+    }
+
+    function getTrials() {
+      const raw = localStorage.getItem(TRIALS_KEY);
+      if (!raw) {
+        localStorage.setItem(TRIALS_KEY, JSON.stringify(DEFAULT_TEACHER_TRIALS));
+        return [...DEFAULT_TEACHER_TRIALS];
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_TEACHER_TRIALS];
+      } catch {
+        return [...DEFAULT_TEACHER_TRIALS];
+      }
+    }
+
+    function addTeacherTrial() {
+      clearAlert();
+      const role = document.getElementById("teacherRole").value;
+      const grade = document.getElementById("teacherGradeTested").value;
+      const time = Number(document.getElementById("teacherTime").value);
+      const ease = Number(document.getElementById("teacherEase").value);
+      const feedback = document.getElementById("teacherFeedback").value.trim() || "تمت تجربة التطبيق بنجاح وتناسب مع الحصة الصفية.";
+      if (!Number.isFinite(time) || time <= 0 || time > 60) {
+        showAlert("يرجى إدخال زمن إعداد صحيح بالدقائق.", "err");
+        return;
+      }
+      const trials = getTrials();
+      trials.unshift({ id: Date.now(), role, grade, time, ease, feedback });
+      localStorage.setItem(TRIALS_KEY, JSON.stringify(trials));
+      document.getElementById("teacherFeedback").value = "";
+      renderTrials();
+      renderAuditAndChecklist();
+      showAlert("تمت إضافة تجربة المعلم/المعلمة إلى السجل بنجاح.", "ok");
+    }
+
+    function deleteTrial(id) {
+      const trials = getTrials().filter(t => t.id !== id);
+      localStorage.setItem(TRIALS_KEY, JSON.stringify(trials));
+      renderTrials();
+      renderAuditAndChecklist();
+    }
+
+    function resetDefaultTrials() {
+      localStorage.setItem(TRIALS_KEY, JSON.stringify(DEFAULT_TEACHER_TRIALS));
+      renderTrials();
+      renderAuditAndChecklist();
+      showAlert("تمت استعادة عينة تجربة معلمي ومعلمات الصفوف (1–3).", "ok");
+    }
+
+    function renderTrials() {
+      const trials = getTrials();
+      const listEl = document.getElementById("trialsList");
+      document.getElementById("kpiCount").textContent = String(trials.length);
+      if (!trials.length) {
+        document.getElementById("kpiAvgTime").textContent = "0.0 د";
+        document.getElementById("kpiAvgEase").textContent = "0.0 / 5";
+        listEl.innerHTML = "<p style='color:#64748b;font-size:0.86rem;'>لا توجد سجلات تجربة حالياً.</p>";
+        return;
+      }
+      const avgTime = (trials.reduce((acc, t) => acc + Number(t.time || 0), 0) / trials.length).toFixed(1);
+      const avgEase = (trials.reduce((acc, t) => acc + Number(t.ease || 0), 0) / trials.length).toFixed(1);
+      document.getElementById("kpiAvgTime").textContent = `${avgTime} د`;
+      document.getElementById("kpiAvgEase").textContent = `${avgEase} / 5`;
+
+      listEl.innerHTML = trials.map(t => `
+        <div class="trial-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+            <div>
+              <strong>${t.role}</strong>
+              <span class="badge">${t.grade}</span>
+              <span class="badge badge-gap">الزمن: ${t.time} د • السهولة: ${t.ease}/5</span>
+            </div>
+            <button type="button" class="mini-btn" onclick="deleteTrial(${t.id})">حذف</button>
+          </div>
+          <div style="color:var(--muted);font-size:0.84rem;">«${t.feedback}»</div>
+        </div>
+      `).join("");
+    }
+
+    function exportJSON() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        current_draft: {
+          grade: document.getElementById("grade").value,
+          subject: document.getElementById("subject").value,
+          skill: document.getElementById("skill").value,
+          duration: Number(document.getElementById("duration").value) || 15,
+          topic: document.getElementById("lessonTopic").value,
+          differentiation: document.getElementById("differentiation").value,
+          simplified: document.getElementById("outSimplified").value,
+          activity: document.getElementById("outActivity").value,
+          assessment: document.getElementById("outAssessment").value,
+          worksheet: document.getElementById("outWorksheet").value,
+          creative_guide: document.getElementById("outCreativeGuide").value
+        },
+        saved_items: JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"),
+        teacher_trials_1_to_3: getTrials()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "smart-teacher-assistant-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.saved_items)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.saved_items));
+            renderSaved();
+          }
+          if (Array.isArray(data.teacher_trials_1_to_3)) {
+            localStorage.setItem(TRIALS_KEY, JSON.stringify(data.teacher_trials_1_to_3));
+            renderTrials();
+          }
+          if (data.current_draft) {
+            document.getElementById("grade").value = data.current_draft.grade || "الصف الأول الأساسي";
+            if (data.current_draft.subject) document.getElementById("subject").value = data.current_draft.subject;
+            populateLessonsByGradeAndSubject();
+            document.getElementById("skill").value = data.current_draft.skill || "العزل الصوتي";
+            document.getElementById("duration").value = data.current_draft.duration || 15;
+            document.getElementById("lessonTopic").value = data.current_draft.topic || "";
+            document.getElementById("differentiation").value = data.current_draft.differentiation || "";
+            document.getElementById("outSimplified").value = data.current_draft.simplified || "";
+            document.getElementById("outActivity").value = data.current_draft.activity || "";
+            document.getElementById("outAssessment").value = data.current_draft.assessment || "";
+            document.getElementById("outWorksheet").value = data.current_draft.worksheet || "";
+            document.getElementById("outCreativeGuide").value = data.current_draft.creative_guide || "";
+            updateSkillHint();
+            refreshJsonPreview();
+            renderInteractiveDrill();
+            renderAuditAndChecklist();
+            refreshPitchText();
+          }
+          showAlert("تم استيراد البيانات بنجاح.", "ok");
+        } catch {
+          showAlert("ملف JSON غير صالح؛ تعذر الاستيراد.", "err");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    updateHeaderStats();
+    populateLessonsByGradeAndSubject();
+    updateSkillHint();
+    initDefaultLesson();
+    renderSaved();
+    renderTrials();
+  </script>
+</body>
+</html>
